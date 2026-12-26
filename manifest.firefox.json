@@ -12,7 +12,6 @@
   },
   "permissions": [
     "storage",
-    "activeTab",
     "https://api.hypothes.is/*",
     "https://www.google.com/*",
     "https://www.bing.com/*",
