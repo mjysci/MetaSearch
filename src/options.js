@@ -131,26 +131,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         const hypothesisEnabled = document.getElementById('enableHypothesis').checked;
         const linkwardenEnabled = document.getElementById('enableLinkwarden').checked;
 
-        // Save settings
-        await browserAPI.storage.sync.set({
-            enableHypothesis: hypothesisEnabled,
-            enableLinkwarden: linkwardenEnabled,
-            enableLinkding: document.getElementById('enableLinkding').checked,
-            hypothesisUsername: document.getElementById('username').value,
-            hypothesisApiToken: document.getElementById('apiToken').value,
-            hypothesisExcludeTags: document.getElementById('excludeTags').value,
-            mergeByUri: document.getElementById('mergeByUri').checked,
-            linkwardenUrl: document.getElementById('linkwardenUrl').value,
-            linkwardenApiToken: document.getElementById('linkwardenApiToken').value,
-            linkdingUrl: document.getElementById('linkdingUrl').value,
-            linkdingApiToken: document.getElementById('linkdingApiToken').value,
-            hypothesisPriority: parseInt(document.getElementById('hypothesisPriority').value, 10),
-            linkwardenPriority: parseInt(document.getElementById('linkwardenPriority').value, 10),
-            linkdingPriority: parseInt(document.getElementById('linkdingPriority').value, 10),
-            sortingMethod: document.getElementById('sortingMethod').value,
-            themeMode: document.getElementById('themeMode').value
-        });
-
         const username = document.getElementById('username').value.trim();
         const apiToken = document.getElementById('apiToken').value.trim();
         const excludeTags = document.getElementById('excludeTags').value.trim();
@@ -187,13 +167,33 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         }
 
-        if (!hasError) {
-            status.textContent = getMessage('settingsSaved');
-            status.className = 'status success';
-            setTimeout(() => {
-                status.textContent = '';
-                status.className = '';
-            }, 3000);
-        }
+        if (hasError) return;
+
+        // Save settings
+        await browserAPI.storage.sync.set({
+            enableHypothesis: hypothesisEnabled,
+            enableLinkwarden: linkwardenEnabled,
+            enableLinkding: document.getElementById('enableLinkding').checked,
+            hypothesisUsername: document.getElementById('username').value,
+            hypothesisApiToken: document.getElementById('apiToken').value,
+            hypothesisExcludeTags: document.getElementById('excludeTags').value,
+            mergeByUri: document.getElementById('mergeByUri').checked,
+            linkwardenUrl: document.getElementById('linkwardenUrl').value,
+            linkwardenApiToken: document.getElementById('linkwardenApiToken').value,
+            linkdingUrl: document.getElementById('linkdingUrl').value,
+            linkdingApiToken: document.getElementById('linkdingApiToken').value,
+            hypothesisPriority: parseInt(document.getElementById('hypothesisPriority').value, 10),
+            linkwardenPriority: parseInt(document.getElementById('linkwardenPriority').value, 10),
+            linkdingPriority: parseInt(document.getElementById('linkdingPriority').value, 10),
+            sortingMethod: document.getElementById('sortingMethod').value,
+            themeMode: document.getElementById('themeMode').value
+        });
+
+        status.textContent = getMessage('settingsSaved');
+        status.className = 'status success';
+        setTimeout(() => {
+            status.textContent = '';
+            status.className = '';
+        }, 3000);
     });
 });

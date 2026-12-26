@@ -108,12 +108,19 @@ const displayResults = () => {
             const itemDiv = document.createElement('a');
             itemDiv.className = 'item-div';
             itemDiv.setAttribute('data-source', item.source);
-            itemDiv.href = item.uri;
+            if (/^https?:\/\//i.test(item.uri)) {
+                itemDiv.href = item.uri;
+            }
             itemDiv.target = '_blank';
-            itemDiv.innerHTML = `
-                <div><strong>${item.document.title || 'Untitled'}</strong></div>
-                <div>${item.text ? item.text : ''}</div>
-            `;
+            itemDiv.rel = 'noopener noreferrer';
+
+            const titleDiv = document.createElement('div');
+            const title = document.createElement('strong');
+            title.textContent = item.document.title || 'Untitled';
+            titleDiv.appendChild(title);
+            const textDiv = document.createElement('div');
+            textDiv.textContent = item.text || '';
+            itemDiv.append(titleDiv, textDiv);
             contentDiv.appendChild(itemDiv);
         });
 
@@ -156,76 +163,27 @@ const handleSearchResults = async (query) => {
     injectResultsIntoSidebar();
 
     const services = await getEnabledServices();
-    let allItems = [];
-    let hasError = false;
+    const sources = [
+        { name: 'Hypothes.is', enabled: services.enableHypothesis, fetch: fetchHypothesisResults, priority: services.hypothesisPriority },
+        { name: 'Linkwarden', enabled: services.enableLinkwarden, fetch: fetchLinkwardenItems, priority: services.linkwardenPriority },
+        { name: 'Linkding', enabled: services.enableLinkding, fetch: fetchLinkdingItems, priority: services.linkdingPriority }
+    ].filter(source => source.enabled);
 
-    if (services.enableHypothesis) {
-        const result = await fetchHypothesisResults(query);
-        if (result.error === 'credentials_missing') {
-            const contentDiv = document.getElementById('items-content');
-            if (contentDiv) {
-                contentDiv.innerHTML = '<p>Please configure your Hypothes.is username and API token.</p>';
-            }
-            browserAPI.runtime.openOptionsPage();
-            return;
-        }
-        if (result.error === 'fetch_failed') {
-            hasError = true;
-        } else if (result.items) {
-            allItems = allItems.concat(result.items.map(item => ({
-                ...item,
-                priority: services.hypothesisPriority
-            })));
-        }
-    }
+    const settled = await Promise.allSettled(sources.map(source => source.fetch(query)));
+    const allItems = [];
+    const problems = [];
 
-    if (services.enableLinkwarden) {
-        const result = await fetchLinkwardenItems(query);
+    settled.forEach((outcome, i) => {
+        const { name, priority } = sources[i];
+        const result = outcome.status === 'fulfilled' ? outcome.value : { error: 'fetch_failed' };
         if (result.error === 'credentials_missing') {
-            const contentDiv = document.getElementById('items-content');
-            if (contentDiv) {
-                contentDiv.innerHTML = '<p>Please configure your Linkwarden URL and API token.</p>';
-            }
-            browserAPI.runtime.openOptionsPage();
-            return;
+            problems.push(`${name}: please check its settings.`);
+        } else if (result.error) {
+            problems.push(`${name}: failed to fetch results.`);
+        } else {
+            allItems.push(...result.items.map(item => ({ ...item, priority })));
         }
-        if (result.error === 'fetch_failed') {
-            hasError = true;
-        } else if (result.items) {
-            allItems = allItems.concat(result.items.map(item => ({
-                ...item,
-                priority: services.linkwardenPriority
-            })));
-        }
-    }
-    
-    if (services.enableLinkding) {
-        const result = await fetchLinkdingItems(query);
-        if (result.error === 'credentials_missing') {
-            const contentDiv = document.getElementById('items-content');
-            if (contentDiv) {
-                contentDiv.innerHTML = '<p>Please configure your Linkding URL and API token.</p>';
-            }
-            browserAPI.runtime.openOptionsPage();
-            return;
-        }
-        if (result.error === 'fetch_failed') {
-            hasError = true;
-        } else if (result.items) {
-            allItems = allItems.concat(result.items.map(item => ({
-                ...item,
-                priority: services.linkdingPriority
-            })));
-        }
-    }
-
-    if (hasError) {
-        const contentDiv = document.getElementById('items-content');
-        if (contentDiv) {
-            contentDiv.innerHTML = '<p>Failed to fetch some results. Please check your settings and try again.</p>';
-        }
-        return;
-    }
+    });
 
     // Get sorting method from storage
     const { sortingMethod = 'interleaving' } = await browserAPI.storage.sync.get({ sortingMethod: 'interleaving' });
@@ -240,6 +198,13 @@ const handleSearchResults = async (query) => {
     // Sort items using the selected method
     totalItems = sortResults(allItems, priorities, sortingMethod);
     displayResults();
+
+    const contentDiv = document.getElementById('items-content');
+    problems.forEach(message => {
+        const note = document.createElement('p');
+        note.textContent = message;
+        contentDiv?.prepend(note);
+    });
 };
 
 // Move sidebar injection before search
