@@ -1,6 +1,4 @@
-import { fetchHypothesisResults } from './services/hypothesis.js';
-import { fetchLinkwardenItems } from './services/linkwarden.js';
-import { fetchLinkdingItems } from './services/linkding.js';
+import { services, fetchService } from './services/index.js';
 import { sortResults } from './services/sorting.js';
 
 let currentPage = 1;
@@ -10,17 +8,10 @@ const ITEMS_PER_PAGE = 10;
 // Use browser API for cross-browser compatibility
 const browserAPI = typeof browser !== 'undefined' ? browser : chrome;
 
-const getEnabledServices = async () => {
-    const result = await browserAPI.storage.sync.get({
-        enableHypothesis: false,
-        enableLinkwarden: false,
-        enableLinkding: false,
-        hypothesisPriority: 1,
-        linkwardenPriority: 1,
-        linkdingPriority: 1
-    });
-    return result;
-};
+// Which services are on, and their priorities
+const getServiceSettings = () => browserAPI.storage.sync.get(Object.fromEntries(
+    services.flatMap(({ id, enableKey }) => [[enableKey, false], [`${id}Priority`, 1]])
+));
 
 const getQueryParameter = (param) => new URLSearchParams(window.location.search).get(param);
 
@@ -162,14 +153,16 @@ const handleSearchResults = async (query) => {
     // Show sidebar with loading state immediately
     injectResultsIntoSidebar();
 
-    const services = await getEnabledServices();
-    const sources = [
-        { name: 'Hypothes.is', enabled: services.enableHypothesis, fetch: fetchHypothesisResults, priority: services.hypothesisPriority },
-        { name: 'Linkwarden', enabled: services.enableLinkwarden, fetch: fetchLinkwardenItems, priority: services.linkwardenPriority },
-        { name: 'Linkding', enabled: services.enableLinkding, fetch: fetchLinkdingItems, priority: services.linkdingPriority }
-    ].filter(source => source.enabled);
+    const settings = await getServiceSettings();
+    const sources = services
+        .filter(service => settings[service.enableKey])
+        .map(service => ({
+            service,
+            name: service.name,
+            priority: settings[`${service.id}Priority`]
+        }));
 
-    const settled = await Promise.allSettled(sources.map(source => source.fetch(query)));
+    const settled = await Promise.allSettled(sources.map(({ service }) => fetchService(service, query)));
     const allItems = [];
     const problems = [];
 
@@ -188,12 +181,7 @@ const handleSearchResults = async (query) => {
     // Get sorting method from storage
     const { sortingMethod = 'interleaving' } = await browserAPI.storage.sync.get({ sortingMethod: 'interleaving' });
     
-    // Create priorities object for sorting
-    const priorities = {
-        hypothesis: services.hypothesisPriority,
-        linkwarden: services.linkwardenPriority,
-        linkding: services.linkdingPriority
-    };
+    const priorities = Object.fromEntries(services.map(({ id }) => [id, settings[`${id}Priority`]]));
     
     // Sort items using the selected method
     totalItems = sortResults(allItems, priorities, sortingMethod);

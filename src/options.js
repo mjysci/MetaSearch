@@ -98,31 +98,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('linkdingPriority').value = settings.linkdingPriority;
     document.getElementById('sortingMethod').value = settings.sortingMethod;
 
-    // Update required attributes based on service status
+    // Per service: its toggle, required inputs and error message
+    const serviceFields = [
+        { toggle: 'enableHypothesis', inputs: ['username', 'apiToken'], error: 'hypothesisRequiredError' },
+        { toggle: 'enableLinkwarden', inputs: ['linkwardenUrl', 'linkwardenApiToken'], error: 'linkwardenRequiredError' },
+        { toggle: 'enableLinkding', inputs: ['linkdingUrl', 'linkdingApiToken'], error: 'linkdingRequiredError' }
+    ];
+
     const updateRequiredFields = () => {
-        const hypothesisEnabled = document.getElementById('enableHypothesis').checked;
-        const linkwardenEnabled = document.getElementById('enableLinkwarden').checked;
-        const linkdingEnabled = document.getElementById('enableLinkding').checked;
-
-        // Update Hypothesis fields
-        document.getElementById('username').required = hypothesisEnabled;
-        document.getElementById('apiToken').required = hypothesisEnabled;
-
-        // Update Linkwarden fields
-        document.getElementById('linkwardenUrl').required = linkwardenEnabled;
-        document.getElementById('linkwardenApiToken').required = linkwardenEnabled;
-        
-        // Update Linkding fields
-        document.getElementById('linkdingUrl').required = linkdingEnabled;
-        document.getElementById('linkdingApiToken').required = linkdingEnabled;
+        serviceFields.forEach(({ toggle, inputs }) => {
+            const enabled = document.getElementById(toggle).checked;
+            inputs.forEach(id => { document.getElementById(id).required = enabled; });
+        });
     };
 
-    // Add listeners for service toggles
-    document.getElementById('enableHypothesis').addEventListener('change', updateRequiredFields);
-    document.getElementById('enableLinkwarden').addEventListener('change', updateRequiredFields);
-    document.getElementById('enableLinkding').addEventListener('change', updateRequiredFields);
-
-    // Initial update of required fields
+    serviceFields.forEach(({ toggle }) =>
+        document.getElementById(toggle).addEventListener('change', updateRequiredFields));
     updateRequiredFields();
 
     // Handle form submission
@@ -130,50 +121,21 @@ document.addEventListener('DOMContentLoaded', async () => {
         e.preventDefault();
         const hypothesisEnabled = document.getElementById('enableHypothesis').checked;
         const linkwardenEnabled = document.getElementById('enableLinkwarden').checked;
-
-        const username = document.getElementById('username').value.trim();
-        const apiToken = document.getElementById('apiToken').value.trim();
-        const excludeTags = document.getElementById('excludeTags').value.trim();
-        const mergeByUri = document.getElementById('mergeByUri').checked;
-        const linkwardenUrl = document.getElementById('linkwardenUrl').value.trim();
-        const linkwardenApiToken = document.getElementById('linkwardenApiToken').value.trim();
-        const linkdingUrl = document.getElementById('linkdingUrl').value.trim();
-        const linkdingApiToken = document.getElementById('linkdingApiToken').value.trim();
-
-        // Only validate enabled services
-        let hasError = false;
-        if (hypothesisEnabled) {
-            if (!username || !apiToken) {
-                status.textContent = getMessage('hypothesisRequiredError');
-                status.className = 'status error';
-                hasError = true;
-            }
-        }
-
-        if (linkwardenEnabled) {
-            if (!linkwardenUrl || !linkwardenApiToken) {
-                status.textContent = getMessage('linkwardenRequiredError');
-                status.className = 'status error';
-                hasError = true;
-            }
-        }
-        
         const linkdingEnabled = document.getElementById('enableLinkding').checked;
-        if (linkdingEnabled) {
-            if (!linkdingUrl || !linkdingApiToken) {
-                status.textContent = getMessage('linkdingRequiredError');
-                status.className = 'status error';
-                hasError = true;
-            }
+        const invalid = serviceFields.find(({ toggle, inputs }) =>
+            document.getElementById(toggle).checked &&
+            inputs.some(id => !document.getElementById(id).value.trim()));
+        if (invalid) {
+            status.textContent = getMessage(invalid.error);
+            status.className = 'status error';
+            return;
         }
-
-        if (hasError) return;
 
         // Save settings
         await browserAPI.storage.sync.set({
             enableHypothesis: hypothesisEnabled,
             enableLinkwarden: linkwardenEnabled,
-            enableLinkding: document.getElementById('enableLinkding').checked,
+            enableLinkding: linkdingEnabled,
             hypothesisUsername: document.getElementById('username').value,
             hypothesisApiToken: document.getElementById('apiToken').value,
             hypothesisExcludeTags: document.getElementById('excludeTags').value,
