@@ -1,10 +1,12 @@
 // Everything that differs between services lives in this list.
 const browserAPI = typeof browser !== 'undefined' ? browser : chrome;
 
-const toItem = (source, uri, title, text) => ({
+const toItem = (source, uri, title, text, tags, date) => ({
     uri,
-    document: { title: title || 'Untitled' },
+    document: { title: [title].flat()[0] || 'Untitled' },
     text: text || '',
+    tags: tags || [],
+    date,
     source
 });
 
@@ -12,7 +14,7 @@ const parseHypothesis = (data, settings) => {
     const excluded = settings.hypothesisExcludeTags.split(',').map(tag => tag.trim()).filter(Boolean);
     const items = data.rows
         .filter(row => !excluded.some(tag => row.tags?.includes(tag)))
-        .map(row => toItem('hypothesis', row.uri, row.document?.title, row.text));
+        .map(row => toItem('hypothesis', row.uri, row.document?.title, row.text, row.tags, row.updated));
     if (!settings.mergeByUri) return items;
 
     const unique = new Map();
@@ -39,7 +41,7 @@ export const services = [
         required: ['linkwardenUrl', 'linkwardenApiToken'],
         url: (s, q) => `${s.linkwardenUrl}/api/v1/links?searchByName=true&searchByUrl=true&searchByDescription=true&searchByTextContent=true&searchByTags=true&searchQueryString=${q}`,
         auth: s => `Bearer ${s.linkwardenApiToken}`,
-        parse: data => data.response.map(link => toItem('linkwarden', link.url, link.name, link.description))
+        parse: data => data.response.map(link => toItem('linkwarden', link.url, link.name, link.description, link.tags?.map(tag => tag.name), link.createdAt))
     },
     {
         id: 'linkding',
@@ -49,7 +51,7 @@ export const services = [
         required: ['linkdingUrl', 'linkdingApiToken'],
         url: (s, q) => `${s.linkdingUrl}/api/bookmarks/?q=${q}`,
         auth: s => `Token ${s.linkdingApiToken}`,
-        parse: data => data.results.map(mark => toItem('linkding', mark.url, mark.title, mark.description))
+        parse: data => data.results.map(mark => toItem('linkding', mark.url, mark.title, mark.description, mark.tag_names, mark.date_added))
     }
 ];
 

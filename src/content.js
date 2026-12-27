@@ -179,12 +179,12 @@ const handleSearchResults = async (query) => {
     });
 
     // Get sorting method from storage
-    const { sortingMethod = 'interleaving' } = await browserAPI.storage.sync.get({ sortingMethod: 'interleaving' });
+    const { sortingMethod = 'relevance' } = await browserAPI.storage.sync.get({ sortingMethod: 'relevance' });
     
     const priorities = Object.fromEntries(services.map(({ id }) => [id, settings[`${id}Priority`]]));
     
     // Sort items using the selected method
-    totalItems = sortResults(allItems, priorities, sortingMethod);
+    totalItems = sortResults(allItems, priorities, sortingMethod, query);
     displayResults();
 
     const contentDiv = document.getElementById('items-content');

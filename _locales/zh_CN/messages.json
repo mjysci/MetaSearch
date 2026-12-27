@@ -68,8 +68,12 @@
     "description": "排序方法标签"
   },
   "sortingMethodHelpText": {
-    "message": "选择如何根据优先级对不同服务的结果进行排序",
+    "message": "选择结果排序方式：按与搜索词的相关度，或按服务优先级",
     "description": "排序方法的帮助文本"
+  },
+  "relevanceSorting": {
+    "message": "相关度排序（最匹配优先）",
+    "description": "Relevance sorting option"
   },
   "interleavingSorting": {
     "message": "交错排序 (a1, a1, b2, b2...)",

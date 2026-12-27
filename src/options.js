@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         hypothesisPriority: 1,
         linkwardenPriority: 1,
         linkdingPriority: 1,
-        sortingMethod: 'interleaving',
+        sortingMethod: 'relevance',
         themeMode: 'system'
     });
 

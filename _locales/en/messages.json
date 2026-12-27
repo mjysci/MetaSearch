@@ -68,8 +68,12 @@
     "description": "Sorting method label"
   },
   "sortingMethodHelpText": {
-    "message": "Choose how to sort results from different services based on their priorities",
+    "message": "Choose how to sort results: by relevance to your query, or by service priority",
     "description": "Help text for sorting method"
+  },
+  "relevanceSorting": {
+    "message": "Relevance (best match first)",
+    "description": "Relevance sorting option"
   },
   "interleavingSorting": {
     "message": "Interleaving (a1, a1, b2, b2...)",
