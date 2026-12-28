@@ -46,13 +46,18 @@ jobs:
       - name: Build browser packages
         run: npm run package
 
+      - name: Create source code archive
+        run: git archive --format=zip --prefix=metasearch/ --output=dist/metasearch-source.zip HEAD
+
       - name: Create draft GitHub release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
+          generate_release_notes: true
           draft: true
           fail_on_unmatched_files: true
           files: |
             dist/metasearch-chrome.zip
             dist/metasearch-firefox.zip
+            dist/metasearch-source.zip
