@@ -1,0 +1,58 @@
+name: Draft Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate tag version
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+
+          const tagVersion = process.env.TAG_NAME.slice(1);
+          const versionFiles = ['package.json', 'manifest.json', 'manifest.firefox.json'];
+
+          for (const file of versionFiles) {
+            const declaredVersion = JSON.parse(fs.readFileSync(file, 'utf8')).version;
+            if (declaredVersion !== tagVersion) {
+              throw new Error(
+                `Tag version ${tagVersion} does not match ${file} version ${declaredVersion}`,
+              );
+            }
+          }
+          NODE
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build browser packages
+        run: npm run package
+
+      - name: Create draft GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          draft: true
+          fail_on_unmatched_files: true
+          files: |
+            dist/metasearch-chrome.zip
+            dist/metasearch-firefox.zip
