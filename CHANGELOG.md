@@ -2,6 +2,14 @@
 
 All notable changes to MetaSearch are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.4.1] - 2026-12-28
+
+### Added
+- Automated tests for search engine detection, settings, service fetching, sorting, background requests and project consistency.
+
+### Changed
+- Consolidated the Hypothesis, Linkwarden and Linkding integrations behind shared service and request handling code.
+
 ## [1.4.0] - 2026-12-27
 
 ### Added
@@ -71,6 +79,7 @@ All notable changes to MetaSearch are documented here. The format is based on [K
 ### Added
 - Initial release.
 
+[1.4.1]: https://github.com/mjysci/MetaSearch/compare/v1.4.0...main
 [1.4.0]: https://github.com/mjysci/MetaSearch/commit/e5a06a3
 [1.3.3]: https://github.com/mjysci/MetaSearch/commit/7c228ff
 [1.3.2]: https://github.com/mjysci/MetaSearch/compare/v1.3.0...5c6fd33

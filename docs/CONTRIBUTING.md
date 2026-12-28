@@ -23,6 +23,7 @@ cd MetaSearch
 npm install
 npm run build     # bundle the content script into dist/
 npm run package   # build, then create the Chrome and Firefox zips
+npm test          # run the automated test suite
 ```
 
 To load the extension in your browser, follow [Build from source](../README.md#build-from-source). After a change, rebuild, reload the extension and refresh the search page.
@@ -37,6 +38,7 @@ To load the extension in your browser, follow [Build from source](../README.md#b
 | `src/services/sorting.js` | Sorting methods |
 | `src/options.html`, `src/options.js` | Settings page |
 | `src/styles/styles.css` | Results panel styles |
+| `tests/` | Vitest regression tests |
 | `_locales/` | UI translations |
 | `manifest.json` | Chrome and Edge manifest (V3) |
 | `manifest.firefox.json` | Firefox manifest (V2) |
@@ -63,8 +65,11 @@ Copy `_locales/en/messages.json` to `_locales/<locale>/messages.json` and transl
 
 ## Testing
 
-There are no automated tests yet, so check your change by hand:
+Run `npm test` for the automated test suite. It covers project consistency, settings, service requests and parsing, sorting, background requests and search page rendering.
 
+For user-facing changes, also check by hand:
+
+- [ ] `npm test` passes
 - [ ] `npm run package` succeeds
 - [ ] The extension works in a Chromium browser and in Firefox
 - [ ] The settings page saves and reloads your values

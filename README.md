@@ -44,6 +44,7 @@ You need [Node.js](https://nodejs.org/) (LTS recommended).
 git clone https://github.com/mjysci/MetaSearch.git
 cd MetaSearch
 npm install
+npm test
 npm run package
 ```
 

@@ -1,13 +1,16 @@
 {
   "name": "metasearch",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "A browser extension for enhanced web search capabilities across Chrome and Firefox",
   "scripts": {
     "build": "rspack build --mode=production",
-    "package": "npm run build && node scripts/package.js"
+    "package": "npm run build && node scripts/package.js",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@rspack/cli": "^1.7.12",
-    "adm-zip": "^0.5.10"
+    "adm-zip": "^0.5.10",
+    "jsdom": "^26.1.0",
+    "vitest": "^3.2.7"
   }
 }
