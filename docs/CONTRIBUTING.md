@@ -1,43 +1,91 @@
 # Contributing to MetaSearch
 
-Thank you for your interest in contributing to MetaSearch! This guide will help you get started with contributing to the project.
+Thanks for helping improve MetaSearch. Bug reports, fixes, translations and new integrations are all welcome.
 
-## Development Environment Setup
+## Reporting bugs and suggesting features
 
-1. Install Node.js (LTS version recommended)
-2. Clone the repository
-3. Install dependencies with `npm install`
-4. Use `npx @rspack/cli build` for testing builds
-5. Use `npm run package` for production builds
+Search the [existing issues](https://github.com/mjysci/MetaSearch/issues) first. For a bug, include:
 
-## Development Process
+- Browser and version, and the MetaSearch version
+- Search engine and the service involved (Hypothesis, Linkwarden or Linkding)
+- Steps to reproduce, what you expected and what happened
+- Any errors from the browser console
 
-1. Check the Issues tab for existing tasks, or create a new issue if needed
-2. Fork the repository
-3. Implement your changes
-4. Submit a pull request and link it to the related issue
+Remove API tokens, private URLs and personal bookmarks from logs and screenshots.
 
-## Coding Standards
+## Development setup
 
-### Code Style
-- Use ESLint and Prettier for code formatting
-- Follow existing code style patterns
-- Use meaningful variable and function names
-- Keep functions small and focused
+You need [Node.js](https://nodejs.org/) (LTS recommended). Fork the repository, then:
 
-### Commit Messages
-- Use conventional commits format
-- Structure: `type(scope): description`
-- Types: feat, fix, docs, style, refactor, test, chore
-- Keep messages clear and concise
-- Reference related issues when applicable
+```bash
+git clone https://github.com/<your-username>/MetaSearch.git
+cd MetaSearch
+npm install
+npm run build     # bundle the content script into dist/
+npm run package   # build, then create the Chrome and Firefox zips
+```
 
-## Questions?
+To load the extension in your browser, follow [Build from source](../README.md#build-from-source). After a change, rebuild, reload the extension and refresh the search page.
 
-If you need help or have questions:
+## Project layout
 
-1. Check existing issues
-2. Review documentation in `/docs`
-3. Create a new issue with detailed information
+| Path | Contents |
+| --- | --- |
+| `src/content.js` | Detects the search engine and renders the results panel |
+| `src/background.js` | Makes API requests for the content script |
+| `src/services/index.js` | Service definitions and fetching |
+| `src/services/sorting.js` | Sorting methods |
+| `src/options.html`, `src/options.js` | Settings page |
+| `src/styles/styles.css` | Results panel styles |
+| `_locales/` | UI translations |
+| `manifest.json` | Chrome and Edge manifest (V3) |
+| `manifest.firefox.json` | Firefox manifest (V2) |
 
-Thank you for helping make MetaSearch better!
+## Common changes
+
+### Add a service
+
+1. Add an entry to `services` in `src/services/index.js`. Define its `id`, `name`, `enableKey`, `defaults`, `required`, `url`, `auth` and `parse`. The `parse` function should return items built with `toItem`, using the service `id` as the source.
+2. In `src/options.html`, add the enable checkbox, priority field and settings tab.
+3. In `src/options.js`, load, validate and save the new settings.
+4. Add any new strings to every file in `_locales/`.
+5. If the API URL does not match the existing host permissions, update both manifests.
+6. Add a source color for the new results in `src/styles/styles.css`.
+
+### Add a search engine
+
+1. Add it to `searchEngines` in `src/content.js`, with how to read the query and where to insert the panel.
+2. Add its URL to the permissions and content script matches in both manifests.
+
+### Add a translation
+
+Copy `_locales/en/messages.json` to `_locales/<locale>/messages.json` and translate the `message` values. Keep the keys unchanged.
+
+## Testing
+
+There are no automated tests yet, so check your change by hand:
+
+- [ ] `npm run package` succeeds
+- [ ] The extension works in a Chromium browser and in Firefox
+- [ ] The settings page saves and reloads your values
+- [ ] Results appear on the search engines your change affects
+- [ ] A missing or wrong token shows an error message
+
+Say in your pull request what you tested and what you could not.
+
+## Code style
+
+- Follow the style of the surrounding code.
+- Use `browserAPI` rather than calling `chrome` or `browser` directly.
+- Insert data from services with `textContent`, never `innerHTML`.
+- Only link to `http` and `https` URLs from results.
+
+## Commits and pull requests
+
+Use [Conventional Commits](https://www.conventionalcommits.org/), for example `fix(linkding): handle trailing slash in URL`. Common types are `feat`, `fix`, `docs`, `style`, `refactor`, `test` and `chore`.
+
+Keep each pull request to one change, explain what it does and why, and link any related issue. Include screenshots for UI changes. Update the README if behavior changes.
+
+## License
+
+Contributions are licensed under the project's [GPL-3.0 License](../LICENSE).
