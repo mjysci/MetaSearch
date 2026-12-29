@@ -12,7 +12,7 @@ Search as you normally do, and anything relevant you've saved in [Hypothesis](ht
 - **Flexible sorting:** rank by relevance to your query, or by the priority you give each service.
 - **Hypothesis options:** exclude annotations by tag, and merge multiple annotations on the same page.
 - **Light, dark or system theme** for the settings page.
-- **Localized** in English and Simplified Chinese.
+- **Localized** in English, Simplified Chinese, Traditional Chinese, Spanish, Portuguese, French, German, Japanese and Russian.
 
 ## Supported search engines
 

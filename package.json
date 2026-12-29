@@ -1,6 +1,6 @@
 {
   "name": "metasearch",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "A browser extension for enhanced web search capabilities across Chrome and Firefox",
   "scripts": {
     "build": "rspack build --mode=production",

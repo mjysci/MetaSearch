@@ -1,0 +1,182 @@
+{
+  "extensionName": {
+    "message": "MetaSearch",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "Intègre les résultats de recherche privés de l'utilisateur dans plusieurs moteurs de recherche",
+    "description": "Description of the extension"
+  },
+  "settingsTitle": {
+    "message": "Paramètres de MetaSearch",
+    "description": "Title of the settings page"
+  },
+  "tabPreferences": {
+    "message": "Préférences",
+    "description": "Preferences tab label"
+  },
+  "tabHypothesis": {
+    "message": "Hypothesis",
+    "description": "Hypothesis tab label"
+  },
+  "tabLinkwarden": {
+    "message": "Linkwarden",
+    "description": "Linkwarden tab label"
+  },
+  "tabLinkding": {
+    "message": "Linkding",
+    "description": "Tab title for Linkding settings"
+  },
+  "linkdingUrl": {
+    "message": "URL de Linkding",
+    "description": "Label for Linkding URL field"
+  },
+  "linkdingUrlHelpText": {
+    "message": "L'URL de votre instance Linkding (p. ex., https://linkding.example.com)",
+    "description": "Help text for Linkding URL field"
+  },
+  "linkdingApiTokenHelpText": {
+    "message": "Votre jeton API Linkding. Vous pouvez le trouver dans les paramètres de Linkding.",
+    "description": "Help text for Linkding API token field"
+  },
+  "linkdingHighlightHelpText": {
+    "message": "La couleur utilisée pour mettre en évidence les résultats Linkding",
+    "description": "Help text for Linkding highlight color field"
+  },
+  "linkdingRequiredError": {
+    "message": "Veuillez saisir l'URL et le jeton API de Linkding.",
+    "description": "Error message for missing Linkding credentials"
+  },
+  "enable": {
+    "message": "Activer",
+    "description": "Enable label"
+  },
+  "enableHelpText": {
+    "message": "Activer ou désactiver les intégrations de recherche",
+    "description": "Help text for enable option"
+  },
+  "priority": {
+    "message": "Priorité",
+    "description": "Priority label"
+  },
+  "priorityHelpText": {
+    "message": "Priorité : un nombre plus élevé fait apparaître les résultats en premier (1-10)",
+    "description": "Help text for priority option"
+  },
+  "sortingMethod": {
+    "message": "Méthode de tri",
+    "description": "Sorting method label"
+  },
+  "sortingMethodHelpText": {
+    "message": "Choisissez comment trier les résultats : par pertinence par rapport à votre requête ou par priorité de service",
+    "description": "Help text for sorting method"
+  },
+  "relevanceSorting": {
+    "message": "Pertinence (meilleure correspondance en premier)",
+    "description": "Relevance sorting option"
+  },
+  "interleavingSorting": {
+    "message": "Entrelacement (a1, a1, b2, b2...)",
+    "description": "Interleaving sorting option"
+  },
+  "compoundSorting": {
+    "message": "Composition (a1, a2..., b1, b2...)",
+    "description": "Compound sorting option"
+  },
+  "themeMode": {
+    "message": "Mode de thème",
+    "description": "Theme mode label"
+  },
+  "themeModeHelpText": {
+    "message": "Choisissez comment l'apparence de l'extension est déterminée",
+    "description": "Help text for theme mode"
+  },
+  "themeSystem": {
+    "message": "Suivre le système",
+    "description": "System theme option"
+  },
+  "themeLight": {
+    "message": "Clair",
+    "description": "Light theme option"
+  },
+  "themeDark": {
+    "message": "Sombre",
+    "description": "Dark theme option"
+  },
+  "username": {
+    "message": "Nom d'utilisateur (*)",
+    "description": "Username label"
+  },
+  "usernameHelpText": {
+    "message": "Votre nom d'utilisateur Hypothes.is",
+    "description": "Help text for username"
+  },
+  "apiToken": {
+    "message": "Jeton API (*)",
+    "description": "API token label"
+  },
+  "hypothesisApiTokenHelpText": {
+    "message": "Votre jeton API Hypothes.is. Vous pouvez le trouver dans les paramètres de développeur de Hypothes.is.",
+    "description": "Help text for Hypothesis API token"
+  },
+  "highlightColor": {
+    "message": "Couleur de surbrillance",
+    "description": "Highlight color label"
+  },
+  "hypothesisHighlightHelpText": {
+    "message": "Choisissez une couleur pour les résultats de recherche Hypothesis",
+    "description": "Help text for Hypothesis highlight color"
+  },
+  "excludeTags": {
+    "message": "Exclure les étiquettes (séparées par des virgules)",
+    "description": "Exclude tags label"
+  },
+  "excludeTagsHelpText": {
+    "message": "Les annotations avec ces étiquettes seront exclues des résultats de recherche",
+    "description": "Help text for exclude tags"
+  },
+  "mergeByUri": {
+    "message": "Fusionner les annotations par URI",
+    "description": "Merge by URI label"
+  },
+  "mergeByUriHelpText": {
+    "message": "Si activé, plusieurs annotations provenant de la même URL seront fusionnées en un seul résultat",
+    "description": "Help text for merge by URI"
+  },
+  "linkwardenUrl": {
+    "message": "URL de Linkwarden (*)",
+    "description": "Linkwarden URL label"
+  },
+  "linkwardenUrlHelpText": {
+    "message": "L'URL de votre instance Linkwarden (p. ex., https://cloud.linkwarden.app)",
+    "description": "Help text for Linkwarden URL"
+  },
+  "linkwardenApiTokenHelpText": {
+    "message": "Votre jeton API Linkwarden",
+    "description": "Help text for Linkwarden API token"
+  },
+  "linkwardenHighlightHelpText": {
+    "message": "Choisissez une couleur pour les résultats de recherche Linkwarden",
+    "description": "Help text for Linkwarden highlight color"
+  },
+  "saveSettings": {
+    "message": "Enregistrer les paramètres",
+    "description": "Save settings button text"
+  },
+  "settingsSaved": {
+    "message": "Paramètres enregistrés avec succès !",
+    "description": "Settings saved message"
+  },
+  "hypothesisRequiredError": {
+    "message": "Le nom d'utilisateur et le jeton API Hypothesis sont requis lorsque le service est activé",
+    "description": "Error message for missing Hypothesis credentials"
+  },
+  "linkwardenRequiredError": {
+    "message": "L'URL et le jeton API Linkwarden sont requis lorsque le service est activé",
+    "description": "Error message for missing Linkwarden credentials"
+  },
+  "loading": {
+    "message": "Chargement des résultats...",
+    "description": "Loading message"
+  }
+}

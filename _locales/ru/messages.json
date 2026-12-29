@@ -1,0 +1,182 @@
+{
+  "extensionName": {
+    "message": "MetaSearch",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "Объединяет личные результаты поиска пользователя в нескольких поисковых системах",
+    "description": "Description of the extension"
+  },
+  "settingsTitle": {
+    "message": "Настройки MetaSearch",
+    "description": "Title of the settings page"
+  },
+  "tabPreferences": {
+    "message": "Предпочтения",
+    "description": "Preferences tab label"
+  },
+  "tabHypothesis": {
+    "message": "Hypothesis",
+    "description": "Hypothesis tab label"
+  },
+  "tabLinkwarden": {
+    "message": "Linkwarden",
+    "description": "Linkwarden tab label"
+  },
+  "tabLinkding": {
+    "message": "Linkding",
+    "description": "Tab title for Linkding settings"
+  },
+  "linkdingUrl": {
+    "message": "URL Linkding",
+    "description": "Label for Linkding URL field"
+  },
+  "linkdingUrlHelpText": {
+    "message": "URL вашего экземпляра Linkding (например, https://linkding.example.com)",
+    "description": "Help text for Linkding URL field"
+  },
+  "linkdingApiTokenHelpText": {
+    "message": "Ваш API-токен Linkding. Его можно найти в настройках Linkding.",
+    "description": "Help text for Linkding API token field"
+  },
+  "linkdingHighlightHelpText": {
+    "message": "Цвет выделения результатов Linkding",
+    "description": "Help text for Linkding highlight color field"
+  },
+  "linkdingRequiredError": {
+    "message": "Введите URL и API-токен Linkding.",
+    "description": "Error message for missing Linkding credentials"
+  },
+  "enable": {
+    "message": "Включить",
+    "description": "Enable label"
+  },
+  "enableHelpText": {
+    "message": "Включить или отключить интеграции поиска",
+    "description": "Help text for enable option"
+  },
+  "priority": {
+    "message": "Приоритет",
+    "description": "Priority label"
+  },
+  "priorityHelpText": {
+    "message": "Приоритет: чем больше число, тем раньше отображаются результаты (1–10)",
+    "description": "Help text for priority option"
+  },
+  "sortingMethod": {
+    "message": "Метод сортировки",
+    "description": "Sorting method label"
+  },
+  "sortingMethodHelpText": {
+    "message": "Выберите способ сортировки результатов: по релевантности запросу или по приоритету сервиса",
+    "description": "Help text for sorting method"
+  },
+  "relevanceSorting": {
+    "message": "Релевантность (лучшее совпадение первым)",
+    "description": "Relevance sorting option"
+  },
+  "interleavingSorting": {
+    "message": "Чередование (a1, a1, b2, b2...)",
+    "description": "Interleaving sorting option"
+  },
+  "compoundSorting": {
+    "message": "Составная (a1, a2..., b1, b2...)",
+    "description": "Compound sorting option"
+  },
+  "themeMode": {
+    "message": "Режим темы",
+    "description": "Theme mode label"
+  },
+  "themeModeHelpText": {
+    "message": "Выберите, как определяется внешний вид расширения",
+    "description": "Help text for theme mode"
+  },
+  "themeSystem": {
+    "message": "Как в системе",
+    "description": "System theme option"
+  },
+  "themeLight": {
+    "message": "Светлая",
+    "description": "Light theme option"
+  },
+  "themeDark": {
+    "message": "Тёмная",
+    "description": "Dark theme option"
+  },
+  "username": {
+    "message": "Имя пользователя (*)",
+    "description": "Username label"
+  },
+  "usernameHelpText": {
+    "message": "Ваше имя пользователя Hypothes.is",
+    "description": "Help text for username"
+  },
+  "apiToken": {
+    "message": "API-токен (*)",
+    "description": "API token label"
+  },
+  "hypothesisApiTokenHelpText": {
+    "message": "Ваш API-токен Hypothes.is. Его можно найти в настройках разработчика Hypothes.is.",
+    "description": "Help text for Hypothesis API token"
+  },
+  "highlightColor": {
+    "message": "Цвет выделения",
+    "description": "Highlight color label"
+  },
+  "hypothesisHighlightHelpText": {
+    "message": "Выберите цвет для результатов поиска Hypothesis",
+    "description": "Help text for Hypothesis highlight color"
+  },
+  "excludeTags": {
+    "message": "Исключить теги (через запятую)",
+    "description": "Exclude tags label"
+  },
+  "excludeTagsHelpText": {
+    "message": "Аннотации с этими тегами будут исключены из результатов поиска",
+    "description": "Help text for exclude tags"
+  },
+  "mergeByUri": {
+    "message": "Объединять аннотации по URI",
+    "description": "Merge by URI label"
+  },
+  "mergeByUriHelpText": {
+    "message": "Если включено, несколько аннотаций с одного URL будут объединены в один результат",
+    "description": "Help text for merge by URI"
+  },
+  "linkwardenUrl": {
+    "message": "URL Linkwarden (*)",
+    "description": "Linkwarden URL label"
+  },
+  "linkwardenUrlHelpText": {
+    "message": "URL вашего экземпляра Linkwarden (например, https://cloud.linkwarden.app)",
+    "description": "Help text for Linkwarden URL"
+  },
+  "linkwardenApiTokenHelpText": {
+    "message": "Ваш API-токен Linkwarden",
+    "description": "Help text for Linkwarden API token"
+  },
+  "linkwardenHighlightHelpText": {
+    "message": "Выберите цвет для результатов поиска Linkwarden",
+    "description": "Help text for Linkwarden highlight color"
+  },
+  "saveSettings": {
+    "message": "Сохранить настройки",
+    "description": "Save settings button text"
+  },
+  "settingsSaved": {
+    "message": "Настройки успешно сохранены!",
+    "description": "Settings saved message"
+  },
+  "hypothesisRequiredError": {
+    "message": "Имя пользователя и API-токен Hypothesis обязательны, если сервис включён",
+    "description": "Error message for missing Hypothesis credentials"
+  },
+  "linkwardenRequiredError": {
+    "message": "URL и API-токен Linkwarden обязательны, если сервис включён",
+    "description": "Error message for missing Linkwarden credentials"
+  },
+  "loading": {
+    "message": "Загрузка результатов...",
+    "description": "Loading message"
+  }
+}

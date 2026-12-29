@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const read = path => readFileSync(path, 'utf8');
 const json = path => JSON.parse(read(path));
@@ -13,7 +13,10 @@ describe('project consistency', () => {
     });
 
     it('has the same message keys in every locale', () => {
-        expect(Object.keys(json('_locales/zh_CN/messages.json')).sort()).toEqual(Object.keys(en).sort());
+        const locales = readdirSync('_locales');
+        locales.forEach(locale => {
+            expect(Object.keys(json(`_locales/${locale}/messages.json`)).sort()).toEqual(Object.keys(en).sort());
+        });
     });
 
     it('defines every message used by the options page', () => {

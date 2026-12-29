@@ -1,0 +1,182 @@
+{
+  "extensionName": {
+    "message": "MetaSearch",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "在多個搜尋引擎中整合使用者的私人搜尋結果",
+    "description": "Description of the extension"
+  },
+  "settingsTitle": {
+    "message": "MetaSearch 設定",
+    "description": "Title of the settings page"
+  },
+  "tabPreferences": {
+    "message": "偏好設定",
+    "description": "Preferences tab label"
+  },
+  "tabHypothesis": {
+    "message": "Hypothesis",
+    "description": "Hypothesis tab label"
+  },
+  "tabLinkwarden": {
+    "message": "Linkwarden",
+    "description": "Linkwarden tab label"
+  },
+  "tabLinkding": {
+    "message": "Linkding",
+    "description": "Tab title for Linkding settings"
+  },
+  "linkdingUrl": {
+    "message": "Linkding URL",
+    "description": "Label for Linkding URL field"
+  },
+  "linkdingUrlHelpText": {
+    "message": "您的 Linkding 執行個體 URL（例如：https://linkding.example.com）",
+    "description": "Help text for Linkding URL field"
+  },
+  "linkdingApiTokenHelpText": {
+    "message": "您的 Linkding API 權杖。您可以在 Linkding 設定中找到。",
+    "description": "Help text for Linkding API token field"
+  },
+  "linkdingHighlightHelpText": {
+    "message": "用於醒目提示 Linkding 結果的顏色",
+    "description": "Help text for Linkding highlight color field"
+  },
+  "linkdingRequiredError": {
+    "message": "請輸入您的 Linkding URL 和 API 權杖。",
+    "description": "Error message for missing Linkding credentials"
+  },
+  "enable": {
+    "message": "啟用",
+    "description": "Enable label"
+  },
+  "enableHelpText": {
+    "message": "啟用或停用搜尋整合",
+    "description": "Help text for enable option"
+  },
+  "priority": {
+    "message": "優先順序",
+    "description": "Priority label"
+  },
+  "priorityHelpText": {
+    "message": "優先順序：數字越大，結果越先顯示（1-10）",
+    "description": "Help text for priority option"
+  },
+  "sortingMethod": {
+    "message": "排序方式",
+    "description": "Sorting method label"
+  },
+  "sortingMethodHelpText": {
+    "message": "選擇結果排序方式：依與查詢的相關度，或依服務優先順序",
+    "description": "Help text for sorting method"
+  },
+  "relevanceSorting": {
+    "message": "相關度（最符合優先）",
+    "description": "Relevance sorting option"
+  },
+  "interleavingSorting": {
+    "message": "交錯排序 (a1, a1, b2, b2...)",
+    "description": "Interleaving sorting option"
+  },
+  "compoundSorting": {
+    "message": "複合排序 (a1, a2..., b1, b2...)",
+    "description": "Compound sorting option"
+  },
+  "themeMode": {
+    "message": "主題模式",
+    "description": "Theme mode label"
+  },
+  "themeModeHelpText": {
+    "message": "選擇如何決定擴充功能的外觀",
+    "description": "Help text for theme mode"
+  },
+  "themeSystem": {
+    "message": "跟隨系統",
+    "description": "System theme option"
+  },
+  "themeLight": {
+    "message": "淺色",
+    "description": "Light theme option"
+  },
+  "themeDark": {
+    "message": "深色",
+    "description": "Dark theme option"
+  },
+  "username": {
+    "message": "使用者名稱 (*)",
+    "description": "Username label"
+  },
+  "usernameHelpText": {
+    "message": "您的 Hypothes.is 使用者名稱",
+    "description": "Help text for username"
+  },
+  "apiToken": {
+    "message": "API 權杖 (*)",
+    "description": "API token label"
+  },
+  "hypothesisApiTokenHelpText": {
+    "message": "您的 Hypothes.is API 權杖。您可以在 Hypothes.is 開發者設定中找到。",
+    "description": "Help text for Hypothesis API token"
+  },
+  "highlightColor": {
+    "message": "醒目提示顏色",
+    "description": "Highlight color label"
+  },
+  "hypothesisHighlightHelpText": {
+    "message": "為 Hypothesis 搜尋結果選擇顏色",
+    "description": "Help text for Hypothesis highlight color"
+  },
+  "excludeTags": {
+    "message": "排除標籤（以逗號分隔）",
+    "description": "Exclude tags label"
+  },
+  "excludeTagsHelpText": {
+    "message": "帶有這些標籤的註解將從搜尋結果中排除",
+    "description": "Help text for exclude tags"
+  },
+  "mergeByUri": {
+    "message": "依 URI 合併註解",
+    "description": "Merge by URI label"
+  },
+  "mergeByUriHelpText": {
+    "message": "啟用後，來自同一 URL 的多個註解將合併為單一結果",
+    "description": "Help text for merge by URI"
+  },
+  "linkwardenUrl": {
+    "message": "Linkwarden URL (*)",
+    "description": "Linkwarden URL label"
+  },
+  "linkwardenUrlHelpText": {
+    "message": "您的 Linkwarden 執行個體 URL（例如：https://cloud.linkwarden.app）",
+    "description": "Help text for Linkwarden URL"
+  },
+  "linkwardenApiTokenHelpText": {
+    "message": "您的 Linkwarden API 權杖",
+    "description": "Help text for Linkwarden API token"
+  },
+  "linkwardenHighlightHelpText": {
+    "message": "為 Linkwarden 搜尋結果選擇顏色",
+    "description": "Help text for Linkwarden highlight color"
+  },
+  "saveSettings": {
+    "message": "儲存設定",
+    "description": "Save settings button text"
+  },
+  "settingsSaved": {
+    "message": "設定已成功儲存！",
+    "description": "Settings saved message"
+  },
+  "hypothesisRequiredError": {
+    "message": "啟用服務時，必須填寫 Hypothesis 使用者名稱和 API 權杖",
+    "description": "Error message for missing Hypothesis credentials"
+  },
+  "linkwardenRequiredError": {
+    "message": "啟用服務時，必須填寫 Linkwarden URL 和 API 權杖",
+    "description": "Error message for missing Linkwarden credentials"
+  },
+  "loading": {
+    "message": "正在載入結果...",
+    "description": "Loading message"
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "extensionName": {
+    "message": "MetaSearch",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "Integra os resultados de pesquisa privados do usuário em vários mecanismos de pesquisa",
+    "description": "Description of the extension"
+  },
+  "settingsTitle": {
+    "message": "Configurações do MetaSearch",
+    "description": "Title of the settings page"
+  },
+  "tabPreferences": {
+    "message": "Preferências",
+    "description": "Preferences tab label"
+  },
+  "tabHypothesis": {
+    "message": "Hypothesis",
+    "description": "Hypothesis tab label"
+  },
+  "tabLinkwarden": {
+    "message": "Linkwarden",
+    "description": "Linkwarden tab label"
+  },
+  "tabLinkding": {
+    "message": "Linkding",
+    "description": "Tab title for Linkding settings"
+  },
+  "linkdingUrl": {
+    "message": "URL do Linkding",
+    "description": "Label for Linkding URL field"
+  },
+  "linkdingUrlHelpText": {
+    "message": "A URL da sua instância do Linkding (ex.: https://linkding.example.com)",
+    "description": "Help text for Linkding URL field"
+  },
+  "linkdingApiTokenHelpText": {
+    "message": "Seu token de API do Linkding. Você pode encontrá-lo nas configurações do Linkding.",
+    "description": "Help text for Linkding API token field"
+  },
+  "linkdingHighlightHelpText": {
+    "message": "A cor usada para destacar os resultados do Linkding",
+    "description": "Help text for Linkding highlight color field"
+  },
+  "linkdingRequiredError": {
+    "message": "Insira a URL e o token de API do Linkding.",
+    "description": "Error message for missing Linkding credentials"
+  },
+  "enable": {
+    "message": "Ativar",
+    "description": "Enable label"
+  },
+  "enableHelpText": {
+    "message": "Ativa ou desativa as integrações de pesquisa",
+    "description": "Help text for enable option"
+  },
+  "priority": {
+    "message": "Prioridade",
+    "description": "Priority label"
+  },
+  "priorityHelpText": {
+    "message": "Prioridade: quanto maior o número, mais cedo os resultados aparecerão (1-10)",
+    "description": "Help text for priority option"
+  },
+  "sortingMethod": {
+    "message": "Método de classificação",
+    "description": "Sorting method label"
+  },
+  "sortingMethodHelpText": {
+    "message": "Escolha como classificar os resultados: por relevância para sua consulta ou pela prioridade do serviço",
+    "description": "Help text for sorting method"
+  },
+  "relevanceSorting": {
+    "message": "Relevância (melhor correspondência primeiro)",
+    "description": "Relevance sorting option"
+  },
+  "interleavingSorting": {
+    "message": "Intercalado (a1, a1, b2, b2...)",
+    "description": "Interleaving sorting option"
+  },
+  "compoundSorting": {
+    "message": "Composto (a1, a2..., b1, b2...)",
+    "description": "Compound sorting option"
+  },
+  "themeMode": {
+    "message": "Modo de tema",
+    "description": "Theme mode label"
+  },
+  "themeModeHelpText": {
+    "message": "Escolha como a aparência da extensão deve ser determinada",
+    "description": "Help text for theme mode"
+  },
+  "themeSystem": {
+    "message": "Seguir o sistema",
+    "description": "System theme option"
+  },
+  "themeLight": {
+    "message": "Claro",
+    "description": "Light theme option"
+  },
+  "themeDark": {
+    "message": "Escuro",
+    "description": "Dark theme option"
+  },
+  "username": {
+    "message": "Nome de usuário (*)",
+    "description": "Username label"
+  },
+  "usernameHelpText": {
+    "message": "Seu nome de usuário do Hypothes.is",
+    "description": "Help text for username"
+  },
+  "apiToken": {
+    "message": "Token de API (*)",
+    "description": "API token label"
+  },
+  "hypothesisApiTokenHelpText": {
+    "message": "Seu token de API do Hypothes.is. Você pode encontrá-lo nas configurações de desenvolvedor do Hypothes.is.",
+    "description": "Help text for Hypothesis API token"
+  },
+  "highlightColor": {
+    "message": "Cor de destaque",
+    "description": "Highlight color label"
+  },
+  "hypothesisHighlightHelpText": {
+    "message": "Escolha uma cor para os resultados de pesquisa do Hypothesis",
+    "description": "Help text for Hypothesis highlight color"
+  },
+  "excludeTags": {
+    "message": "Excluir tags (separadas por vírgulas)",
+    "description": "Exclude tags label"
+  },
+  "excludeTagsHelpText": {
+    "message": "Anotações com essas tags serão excluídas dos resultados de pesquisa",
+    "description": "Help text for exclude tags"
+  },
+  "mergeByUri": {
+    "message": "Mesclar anotações por URI",
+    "description": "Merge by URI label"
+  },
+  "mergeByUriHelpText": {
+    "message": "Quando ativado, várias anotações da mesma URL serão mescladas em um único resultado",
+    "description": "Help text for merge by URI"
+  },
+  "linkwardenUrl": {
+    "message": "URL do Linkwarden (*)",
+    "description": "Linkwarden URL label"
+  },
+  "linkwardenUrlHelpText": {
+    "message": "A URL da sua instância do Linkwarden (ex.: https://cloud.linkwarden.app)",
+    "description": "Help text for Linkwarden URL"
+  },
+  "linkwardenApiTokenHelpText": {
+    "message": "Seu token de API do Linkwarden",
+    "description": "Help text for Linkwarden API token"
+  },
+  "linkwardenHighlightHelpText": {
+    "message": "Escolha uma cor para os resultados de pesquisa do Linkwarden",
+    "description": "Help text for Linkwarden highlight color"
+  },
+  "saveSettings": {
+    "message": "Salvar configurações",
+    "description": "Save settings button text"
+  },
+  "settingsSaved": {
+    "message": "Configurações salvas com sucesso!",
+    "description": "Settings saved message"
+  },
+  "hypothesisRequiredError": {
+    "message": "O nome de usuário e o token de API do Hypothesis são obrigatórios quando o serviço está ativado",
+    "description": "Error message for missing Hypothesis credentials"
+  },
+  "linkwardenRequiredError": {
+    "message": "A URL e o token de API do Linkwarden são obrigatórios quando o serviço está ativado",
+    "description": "Error message for missing Linkwarden credentials"
+  },
+  "loading": {
+    "message": "Carregando resultados...",
+    "description": "Loading message"
+  }
+}

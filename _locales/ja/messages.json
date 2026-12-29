@@ -1,0 +1,182 @@
+{
+  "extensionName": {
+    "message": "MetaSearch",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "複数の検索エンジンでユーザーのプライベートな検索結果を統合します",
+    "description": "Description of the extension"
+  },
+  "settingsTitle": {
+    "message": "MetaSearch の設定",
+    "description": "Title of the settings page"
+  },
+  "tabPreferences": {
+    "message": "基本設定",
+    "description": "Preferences tab label"
+  },
+  "tabHypothesis": {
+    "message": "Hypothesis",
+    "description": "Hypothesis tab label"
+  },
+  "tabLinkwarden": {
+    "message": "Linkwarden",
+    "description": "Linkwarden tab label"
+  },
+  "tabLinkding": {
+    "message": "Linkding",
+    "description": "Tab title for Linkding settings"
+  },
+  "linkdingUrl": {
+    "message": "Linkding URL",
+    "description": "Label for Linkding URL field"
+  },
+  "linkdingUrlHelpText": {
+    "message": "Linkding インスタンスの URL（例：https://linkding.example.com）",
+    "description": "Help text for Linkding URL field"
+  },
+  "linkdingApiTokenHelpText": {
+    "message": "Linkding の API トークン。Linkding の設定で確認できます。",
+    "description": "Help text for Linkding API token field"
+  },
+  "linkdingHighlightHelpText": {
+    "message": "Linkding の結果をハイライトする色",
+    "description": "Help text for Linkding highlight color field"
+  },
+  "linkdingRequiredError": {
+    "message": "Linkding の URL と API トークンを入力してください。",
+    "description": "Error message for missing Linkding credentials"
+  },
+  "enable": {
+    "message": "有効にする",
+    "description": "Enable label"
+  },
+  "enableHelpText": {
+    "message": "検索連携を有効または無効にします",
+    "description": "Help text for enable option"
+  },
+  "priority": {
+    "message": "優先度",
+    "description": "Priority label"
+  },
+  "priorityHelpText": {
+    "message": "優先度：数値が大きいほど、結果が先に表示されます（1～10）",
+    "description": "Help text for priority option"
+  },
+  "sortingMethod": {
+    "message": "並べ替え方法",
+    "description": "Sorting method label"
+  },
+  "sortingMethodHelpText": {
+    "message": "結果の並べ替え方法を選択します：クエリとの関連度順、またはサービスの優先度順",
+    "description": "Help text for sorting method"
+  },
+  "relevanceSorting": {
+    "message": "関連度順（最適な一致を最初に）",
+    "description": "Relevance sorting option"
+  },
+  "interleavingSorting": {
+    "message": "交互配置 (a1, a1, b2, b2...)",
+    "description": "Interleaving sorting option"
+  },
+  "compoundSorting": {
+    "message": "複合 (a1, a2..., b1, b2...)",
+    "description": "Compound sorting option"
+  },
+  "themeMode": {
+    "message": "テーマモード",
+    "description": "Theme mode label"
+  },
+  "themeModeHelpText": {
+    "message": "拡張機能の外観の決定方法を選択します",
+    "description": "Help text for theme mode"
+  },
+  "themeSystem": {
+    "message": "システムに従う",
+    "description": "System theme option"
+  },
+  "themeLight": {
+    "message": "ライト",
+    "description": "Light theme option"
+  },
+  "themeDark": {
+    "message": "ダーク",
+    "description": "Dark theme option"
+  },
+  "username": {
+    "message": "ユーザー名 (*)",
+    "description": "Username label"
+  },
+  "usernameHelpText": {
+    "message": "Hypothes.is のユーザー名",
+    "description": "Help text for username"
+  },
+  "apiToken": {
+    "message": "API トークン (*)",
+    "description": "API token label"
+  },
+  "hypothesisApiTokenHelpText": {
+    "message": "Hypothes.is の API トークン。Hypothes.is の開発者設定で確認できます。",
+    "description": "Help text for Hypothesis API token"
+  },
+  "highlightColor": {
+    "message": "ハイライト色",
+    "description": "Highlight color label"
+  },
+  "hypothesisHighlightHelpText": {
+    "message": "Hypothesis の検索結果に使用する色を選択します",
+    "description": "Help text for Hypothesis highlight color"
+  },
+  "excludeTags": {
+    "message": "除外タグ（カンマ区切り）",
+    "description": "Exclude tags label"
+  },
+  "excludeTagsHelpText": {
+    "message": "これらのタグが付いた注釈は検索結果から除外されます",
+    "description": "Help text for exclude tags"
+  },
+  "mergeByUri": {
+    "message": "URI ごとに注釈を結合",
+    "description": "Merge by URI label"
+  },
+  "mergeByUriHelpText": {
+    "message": "有効にすると、同じ URL の複数の注釈が 1 つの結果に結合されます",
+    "description": "Help text for merge by URI"
+  },
+  "linkwardenUrl": {
+    "message": "Linkwarden URL (*)",
+    "description": "Linkwarden URL label"
+  },
+  "linkwardenUrlHelpText": {
+    "message": "Linkwarden インスタンスの URL（例：https://cloud.linkwarden.app）",
+    "description": "Help text for Linkwarden URL"
+  },
+  "linkwardenApiTokenHelpText": {
+    "message": "Linkwarden の API トークン",
+    "description": "Help text for Linkwarden API token"
+  },
+  "linkwardenHighlightHelpText": {
+    "message": "Linkwarden の検索結果に使用する色を選択します",
+    "description": "Help text for Linkwarden highlight color"
+  },
+  "saveSettings": {
+    "message": "設定を保存",
+    "description": "Save settings button text"
+  },
+  "settingsSaved": {
+    "message": "設定が保存されました！",
+    "description": "Settings saved message"
+  },
+  "hypothesisRequiredError": {
+    "message": "サービスを有効にする場合、Hypothesis のユーザー名と API トークンが必要です",
+    "description": "Error message for missing Hypothesis credentials"
+  },
+  "linkwardenRequiredError": {
+    "message": "サービスを有効にする場合、Linkwarden の URL と API トークンが必要です",
+    "description": "Error message for missing Linkwarden credentials"
+  },
+  "loading": {
+    "message": "結果を読み込み中...",
+    "description": "Loading message"
+  }
+}
