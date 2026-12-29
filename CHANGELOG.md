@@ -2,6 +2,12 @@
 
 All notable changes to MetaSearch are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.1] - 2026-12-29
+
+### Fixed
+- Baidu sidebar is shown even when the page hides or replaces it after loading.
+- Brave sidebar is found across layout changes.
+
 ## [1.5.0] - 2026-12-29
 
 ### Added
@@ -84,6 +90,7 @@ All notable changes to MetaSearch are documented here. The format is based on [K
 ### Added
 - Initial release.
 
+[1.5.1]: https://github.com/mjysci/MetaSearch/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/mjysci/MetaSearch/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/mjysci/MetaSearch/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/mjysci/MetaSearch/commit/e5a06a3

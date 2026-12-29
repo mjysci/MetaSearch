@@ -34,7 +34,7 @@ const searchEngines = {
     'bing.com': { getQuery: () => getQueryParameter('q'), sidebarSelector: '#b_context' },
     'duckduckgo.com': { getQuery: () => getQueryParameter('q'), sidebarSelector: 'section[data-area=sidebar]' },
     'baidu.com': { getQuery: () => getQueryParameter('wd'), sidebarSelector: '#content_right' },
-    'brave.com': { getQuery: () => getQueryParameter('q'), sidebarSelector: '.sidebar.svelte-ijp2bd' },
+    'brave.com': { getQuery: () => getQueryParameter('q'), sidebarSelector: '.serp-columns-side, #search-sidebar-anchor, aside.sidebar, .sidebar' },
     'yandex.com': { getQuery: () => getQueryParameter('text'), sidebarSelector: '#search-result-aside' },
     'searx': { getQuery: () => getQueryParameter('q'), sidebarSelector: '#sidebar' }
 };
