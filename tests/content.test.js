@@ -42,6 +42,38 @@ describe('search engine detection', () => {
         expect(document.querySelector('#rhs #results-panel')).not.toBeNull();
     });
 
+    it('creates the Baidu sidebar when the page has none', async () => {
+        await run({ url: 'https://www.baidu.com/s?wd=cats', html: '<div id="wrapper_wrapper"><div id="content_left"></div></div>' });
+        expect(document.querySelector('#content_right #results-panel')).not.toBeNull();
+    });
+
+    it('shows the panel in a hidden Baidu sidebar', async () => {
+        await run({ url: 'https://www.baidu.com/s?wd=cats', html: '<div id="content_right" class="content-right-hidden"></div>' });
+        expect(document.querySelector('#content_right #results-panel')).not.toBeNull();
+        expect(document.getElementById('content_right').classList.contains('content-right-hidden')).toBe(false);
+    });
+
+    it('keeps the Baidu panel above hot trends when the sidebar is replaced', async () => {
+        await run({ url: 'https://www.baidu.com/s?wd=cats', html: '<div id="content_right"><div class="FYB_RD"></div></div>' });
+        const oldSidebar = document.getElementById('content_right');
+        const newSidebar = document.createElement('div');
+        newSidebar.id = 'content_right';
+        newSidebar.innerHTML = '<div class="FYB_RD"></div>';
+        oldSidebar.replaceWith(newSidebar);
+        await new Promise(resolve => setTimeout(resolve, 0));
+        expect(newSidebar.firstElementChild.id).toBe('results-panel');
+    });
+
+    it('moves the Baidu panel into the real sidebar when it appears later', async () => {
+        await run({ url: 'https://www.baidu.com/s?wd=cats', html: '<div id="container"><div id="content_left"></div></div>' });
+        const realSidebar = document.createElement('div');
+        realSidebar.id = 'content_right';
+        document.getElementById('content_left').before(realSidebar);
+        await new Promise(resolve => setTimeout(resolve, 0));
+        expect(document.querySelectorAll('#content_right')).toHaveLength(1);
+        expect(realSidebar.querySelector('#results-panel')).not.toBeNull();
+    });
+
     it('does nothing without a query', async () => {
         const browser = await run({ url: 'https://www.bing.com/' });
         expect(document.getElementById('results-panel')).toBeNull();

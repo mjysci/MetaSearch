@@ -3,7 +3,14 @@ import { sortResults } from './services/sorting.js';
 
 let currentPage = 1;
 let totalItems = [];
+let resultsPanel = null;
+let sidebarObserver = null;
 const ITEMS_PER_PAGE = 10;
+const contentInstance = {};
+
+// A previous copy of the content script may still be observing the page
+globalThis.__metasearchSidebarObserver?.disconnect();
+globalThis.__metasearchContentInstance = contentInstance;
 
 // Use browser API for cross-browser compatibility
 const browserAPI = typeof browser !== 'undefined' ? browser : chrome;
@@ -54,7 +61,41 @@ const createResultsContainer = () => {
     const container = document.createElement('div');
     container.id = 'results-panel';
     container.innerHTML = `<h3>${browserAPI.i18n.getMessage('extensionName')}</h3><div id="items-content"><div class="loading">${browserAPI.i18n.getMessage('loading')}</div></div>`;
+    resultsPanel = container;
     return container;
+};
+
+const createFallbackSidebar = {
+    'google.com': () => {
+        const parent = document.querySelector('#rcnt');
+        if (!parent) return null;
+        const sidebarContainer = document.createElement('div');
+        sidebarContainer.id = 'rhs';
+        sidebarContainer.className = 'TQc1id hSOk2e rhstc4';
+        parent.appendChild(sidebarContainer);
+        return sidebarContainer;
+    },
+    'baidu.com': () => {
+        const sidebarContainer = document.createElement('div');
+        sidebarContainer.id = 'content_right';
+        sidebarContainer.className = 'cr-offset';
+        const contentLeft = document.querySelector('#content_left');
+        const parent = contentLeft?.parentElement ||
+            document.querySelector('#wrapper_wrapper, #container') ||
+            document.body;
+        if (!parent) return null;
+        if (contentLeft?.parentElement === parent) {
+            parent.insertBefore(sidebarContainer, contentLeft.nextSibling);
+        } else {
+            parent.appendChild(sidebarContainer);
+        }
+        return sidebarContainer;
+    }
+};
+
+const getSidebar = (selector) => {
+    const sidebars = [...document.querySelectorAll(selector)];
+    return sidebars.find(sidebar => sidebar.dataset.metasearchFallback !== 'true') || sidebars[0] || null;
 };
 
 const injectResultsIntoSidebar = () => {
@@ -62,21 +103,56 @@ const injectResultsIntoSidebar = () => {
     if (!currentEngine) return;
 
     const sidebarSelector = searchEngines[currentEngine].sidebarSelector;
-    let sidebar = document.querySelector(sidebarSelector);
+    let sidebar = getSidebar(sidebarSelector);
 
-    // For Google, create sidebar if it doesn't exist
-    if (currentEngine === 'google.com' && !sidebar) {
-        const sidebarContainer = document.createElement('div');
-        sidebarContainer.id = 'rhs';
-        sidebarContainer.className = 'TQc1id hSOk2e rhstc4';
-        document.querySelector('#rcnt').appendChild(sidebarContainer);
-        sidebar = sidebarContainer;
+    if (sidebar) {
+        if (currentEngine === 'baidu.com') {
+            // Baidu hides its right column with this class in some layouts
+            sidebar.classList.remove('content-right-hidden');
+            const style = window.getComputedStyle?.(sidebar);
+            if (style?.display === 'none') {
+                sidebar.style.setProperty('display', 'block', 'important');
+            }
+            if (style?.visibility === 'hidden') {
+                sidebar.style.setProperty('visibility', 'visible', 'important');
+            }
+        }
+    } else if (createFallbackSidebar[currentEngine]) {
+        sidebar = createFallbackSidebar[currentEngine]();
+        if (sidebar) sidebar.dataset.metasearchFallback = 'true';
     }
 
-    if (sidebar && !document.getElementById('results-panel')) {
-        const resultsContainer = createResultsContainer();
-        sidebar.prepend(resultsContainer);
-    }
+    // Remove an earlier temporary sidebar once the real one has appeared
+    [...document.querySelectorAll(sidebarSelector)]
+        .filter(element => element.dataset.metasearchFallback === 'true' && element !== sidebar)
+        .forEach(element => element.remove());
+
+    if (!sidebar) return;
+
+    const existingPanel = document.getElementById('results-panel');
+    if (existingPanel && existingPanel !== resultsPanel) existingPanel.remove();
+
+    if (!resultsPanel) createResultsContainer();
+    if (!sidebar.contains(resultsPanel)) sidebar.prepend(resultsPanel);
+};
+
+const observeSidebar = (engine, query) => {
+    if (sidebarObserver || typeof MutationObserver === 'undefined' || !document.body) return;
+
+    sidebarObserver = new MutationObserver(() => {
+        if (typeof document === 'undefined' ||
+            globalThis.__metasearchContentInstance !== contentInstance ||
+            getCurrentSearchEngine() !== engine ||
+            getCurrentSearchQuery() !== query) {
+            return;
+        }
+        const sidebar = getSidebar(searchEngines[engine].sidebarSelector);
+        if (!sidebar || !resultsPanel || !sidebar.contains(resultsPanel)) {
+            injectResultsIntoSidebar();
+        }
+    });
+    sidebarObserver.observe(document.body, { childList: true, subtree: true });
+    globalThis.__metasearchSidebarObserver = sidebarObserver;
 };
 
 const displayResults = () => {
@@ -152,6 +228,8 @@ const displayResults = () => {
 const handleSearchResults = async (query) => {
     // Show sidebar with loading state immediately
     injectResultsIntoSidebar();
+    // Baidu can render or replace its sidebar after the page loads
+    observeSidebar(getCurrentSearchEngine(), query);
 
     const settings = await getServiceSettings();
     const sources = services

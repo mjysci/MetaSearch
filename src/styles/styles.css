@@ -33,6 +33,14 @@
     transition: box-shadow 0.3s ease !important;
     min-width: 360px !important;
     max-width: 450px !important;
+    visibility: visible !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+#content_right:has(#results-panel) {
+    display: block !important;
+    visibility: visible !important;
 }
 
 #results-panel:hover {
