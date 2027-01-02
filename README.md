@@ -4,7 +4,7 @@ MetaSearch is a browser extension that shows matches from your own annotations a
 
 Search as you normally do, and anything relevant you've saved in [Hypothesis](https://web.hypothes.is/), [Linkwarden](https://linkwarden.app/) or [Linkding](https://linkding.link/) appears in a sidebar panel.
 
-![MetaSearch sidebar next to search results](https://cdn.jsdelivr.net/gh/mjysci/imgs@master/blog/MetaSearch-sidebar.png)
+[![Chrome Extension](https://metasearch.mjyai.com/images/chrome-badge.png)](https://chromewebstore.google.com/detail/metasearch/piaehekdjbnkabnooacmngfogfkggbbn) [![Firefox Add-ons](https://metasearch.mjyai.com/images/firefox-badge.png)](https://addons.mozilla.org/en-US/firefox/addon/metasearch-ai/) [![Edge Add-ons](https://metasearch.mjyai.com/images/edge-badge.png)](https://microsoftedge.microsoft.com/addons/detail/metasearch/mboclednjfkoandegegjfkpofmoogpkb)
 
 ## Features
 
@@ -13,6 +13,8 @@ Search as you normally do, and anything relevant you've saved in [Hypothesis](ht
 - **Hypothesis options:** exclude annotations by tag, and merge multiple annotations on the same page.
 - **Light, dark or system theme** for the settings page.
 - **Localized** in English, Simplified Chinese, Traditional Chinese, Spanish, Portuguese, French, German, Japanese and Russian.
+
+![MetaSearch sidebar next to search results](https://cdn.jsdelivr.net/gh/mjysci/imgs@master/blog/MetaSearch-sidebar.png)
 
 ## Supported search engines
 
@@ -30,9 +32,9 @@ Other regional domains, such as `google.co.uk`, are not currently matched.
 
 ## Installation
 
+- **Chrome:** [Chrome Extension](https://chromewebstore.google.com/detail/metasearch/piaehekdjbnkabnooacmngfogfkggbbn)
 - **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/metasearch-ai/)
 - **Microsoft Edge:** [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/metasearch/mboclednjfkoandegegjfkpofmoogpkb)
-- **Chrome:** [build from source](#build-from-source)
 
 Store releases may lag behind the code in this repository.
 
