@@ -4,7 +4,7 @@ MetaSearch is a browser extension that shows matches from your own annotations a
 
 Search as you normally do, and anything relevant you've saved in [Hypothesis](https://web.hypothes.is/), [Linkwarden](https://linkwarden.app/) or [Linkding](https://linkding.link/) appears in a sidebar panel.
 
-[![Chrome Extension](https://metasearch.mjyai.com/images/chrome-badge.png)](https://chromewebstore.google.com/detail/metasearch/piaehekdjbnkabnooacmngfogfkggbbn) [![Firefox Add-ons](https://metasearch.mjyai.com/images/firefox-badge.png)](https://addons.mozilla.org/en-US/firefox/addon/metasearch-ai/) [![Edge Add-ons](https://metasearch.mjyai.com/images/edge-badge.png)](https://microsoftedge.microsoft.com/addons/detail/metasearch/mboclednjfkoandegegjfkpofmoogpkb)
+[![Chrome Extension](https://cdn.jsdelivr.net/gh/mjysci/imgs@master/blog/chrome-badge.png)](https://chromewebstore.google.com/detail/metasearch/piaehekdjbnkabnooacmngfogfkggbbn) [![Firefox Add-ons](https://cdn.jsdelivr.net/gh/mjysci/imgs@master/blog/firefox-badge.png)](https://addons.mozilla.org/en-US/firefox/addon/metasearch-ai/) [![Edge Add-ons](https://cdn.jsdelivr.net/gh/mjysci/imgs@master/blog/edge-badge.png)](https://microsoftedge.microsoft.com/addons/detail/metasearch/mboclednjfkoandegegjfkpofmoogpkb)
 
 ## Features
 
