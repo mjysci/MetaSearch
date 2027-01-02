@@ -12,6 +12,17 @@ describe('project consistency', () => {
         expect(json('manifest.firefox.json').version).toBe(version);
     });
 
+    it('declares Firefox data collection and compatible minimum versions', () => {
+        const browserSettings = json('manifest.firefox.json').browser_specific_settings;
+        const gecko = browserSettings.gecko;
+        expect(gecko.strict_min_version).toBe('140.0');
+        expect(browserSettings.gecko_android.strict_min_version).toBe('142.0');
+        expect(gecko.data_collection_permissions).toEqual({
+            required: ['searchTerms'],
+            optional: []
+        });
+    });
+
     it('has the same message keys in every locale', () => {
         const locales = readdirSync('_locales');
         locales.forEach(locale => {

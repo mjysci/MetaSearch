@@ -7,7 +7,7 @@ module.exports = {
     path: path.resolve(__dirname, 'dist')
   },
   mode: 'production',
-  target: ['web', 'es5'],
+  target: ['web', 'es2020'],
   module: {
     rules: [
       {
@@ -21,7 +21,7 @@ module.exports = {
                 syntax: 'ecmascript',
                 jsx: false
               },
-              target: 'es5'
+              target: 'es2020'
             }
           }
         }

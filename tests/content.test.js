@@ -6,12 +6,13 @@ const enabled = { enableLinkding: true, linkdingUrl: 'https://ld.test', linkding
 const bookmarks = n => Array.from({ length: n }, (_, i) => ({ url: `https://a.test/${i}`, title: `Item ${i}` }));
 
 // content.js runs on import, so set up the page first and re-import each time
-async function run({ url = 'https://www.bing.com/search?q=item', html = '<div id="b_context"></div>', stored = enabled, results = [] } = {}) {
+async function run({ url = 'https://www.bing.com/search?q=item', html = '<div id="b_context"></div>', stored = enabled, results = [], messages = {} } = {}) {
     vi.resetModules();
     globalThis.jsdom.reconfigure({ url });
     document.head.innerHTML = '';
     document.body.innerHTML = html;
     const browser = fakeBrowser(stored);
+    browser.i18n.getMessage.mockImplementation(key => messages[key] || key);
     browser.runtime.sendMessage.mockResolvedValue({ success: true, data: { results } });
     vi.stubGlobal('chrome', browser);
     await import('../src/content.js');
@@ -82,6 +83,12 @@ describe('search engine detection', () => {
 });
 
 describe('rendering', () => {
+    it('renders localized panel labels as text', async () => {
+        await run({ messages: { extensionName: '<img src=x>', loading: '<b>Loading</b>' } });
+        expect(document.querySelector('#results-panel img, #results-panel b')).toBeNull();
+        expect(document.querySelector('#results-panel h3').textContent).toBe('<img src=x>');
+    });
+
     it('paginates ten results at a time', async () => {
         await run({ results: bookmarks(12) });
         expect(items()).toHaveLength(10);

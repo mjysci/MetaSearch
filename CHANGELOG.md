@@ -2,6 +2,15 @@
 
 All notable changes to MetaSearch are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.2] - 2027-01-02
+
+### Changed
+- Firefox now requires version 140 on desktop and 142 on Android for built-in data collection consent.
+- Updated the production bundle target to ES2020 to avoid false-positive Firefox security warnings.
+
+### Security
+- Rendered localized panel labels using text nodes instead of HTML.
+
 ## [1.5.1] - 2026-12-29
 
 ### Fixed
@@ -90,6 +99,7 @@ All notable changes to MetaSearch are documented here. The format is based on [K
 ### Added
 - Initial release.
 
+[1.5.2]: https://github.com/mjysci/MetaSearch/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/mjysci/MetaSearch/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/mjysci/MetaSearch/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/mjysci/MetaSearch/compare/v1.4.0...v1.4.1

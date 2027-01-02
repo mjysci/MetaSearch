@@ -60,7 +60,17 @@ const createResultsContainer = () => {
     const browserAPI = typeof browser !== 'undefined' ? browser : chrome;
     const container = document.createElement('div');
     container.id = 'results-panel';
-    container.innerHTML = `<h3>${browserAPI.i18n.getMessage('extensionName')}</h3><div id="items-content"><div class="loading">${browserAPI.i18n.getMessage('loading')}</div></div>`;
+
+    const heading = document.createElement('h3');
+    heading.textContent = browserAPI.i18n.getMessage('extensionName');
+    const content = document.createElement('div');
+    content.id = 'items-content';
+    const loading = document.createElement('div');
+    loading.className = 'loading';
+    loading.textContent = browserAPI.i18n.getMessage('loading');
+
+    content.appendChild(loading);
+    container.append(heading, content);
     resultsPanel = container;
     return container;
 };
@@ -164,7 +174,7 @@ const displayResults = () => {
         return;
     }
 
-    contentDiv.innerHTML = '';
+    contentDiv.replaceChildren();
 
     if (totalItems.length > 0) {
         const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
